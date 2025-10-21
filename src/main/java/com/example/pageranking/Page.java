@@ -60,7 +60,7 @@ public class Page {
 
     /**
      * Calculates the rank of the page based on a given search query.
-     * Each keyword in the search query contributes to the page’s rank
+     * Each keyword in the search query contributes to the page's rank
      * according to its frequency in the keyword map.
      *
      * @param searchQuery The user's search query string
@@ -164,6 +164,36 @@ public class Page {
             list.set(largest, swap);
             heapify(list, n, largest);
         }
+    }
+
+    /**
+     * Searches for a specific keyword in this page's keyword frequency map.
+     * Returns the frequency of the keyword, or 0 if not found.
+     *
+     * @param keyword The keyword to search for
+     * @return The frequency of the keyword
+     */
+    public int searchKeyword(String keyword) {
+        String normalizedKeyword = keyword.toLowerCase().replaceAll("[^a-z0-9]", "");
+        return keywordFrequency.getOrDefault(normalizedKeyword, 0);
+    }
+
+    /**
+     * Returns top N keywords by frequency.
+     *
+     * @param n Number of top keywords to return
+     * @return List of top N keyword-frequency entries
+     */
+    public List<Map.Entry<String, Integer>> getTopKeywords(int n) {
+        List<Map.Entry<String, Integer>> sorted = getSortedKeywords();
+        List<Map.Entry<String, Integer>> topN = new ArrayList<>();
+
+        int count = Math.min(n, sorted.size());
+        for (int i = sorted.size() - 1; i >= sorted.size() - count && i >= 0; i--) {
+            topN.add(sorted.get(i));
+        }
+
+        return topN;
     }
 
     /**
